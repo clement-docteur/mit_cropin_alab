@@ -1,0 +1,7 @@
+features,setup,MapBiomas training rows,caught_5pct,caught_10pct,auc,south/southeast lockbox: forests called plantation,south/southeast lockbox: plantations caught,other-region lockbox: forests called plantation,other-region lockbox: plantations caught
+all,A: south + southeast,3662,0.72265625,0.8203125,0.9278779871323529,13/757,158/175,3/4893,49/51
+all,C: all regions,23398,0.6015625,0.80859375,0.9226217830882353,13/757,145/175,1/4893,47/51
+all,"B: all regions, regions weighted equally",23398,0.69140625,0.8203125,0.927590762867647,15/757,155/175,2/4893,47/51
+no MapBiomas-derived,A: south + southeast,3662,0.67578125,0.796875,0.9275045955882353,8/757,148/175,1/4893,48/51
+no MapBiomas-derived,C: all regions,23398,0.703125,0.7578125,0.92529296875,10/757,143/175,3/4893,46/51
+no MapBiomas-derived,"B: all regions, regions weighted equally",23398,0.671875,0.7578125,0.9265854779411764,8/757,145/175,2/4893,46/51
