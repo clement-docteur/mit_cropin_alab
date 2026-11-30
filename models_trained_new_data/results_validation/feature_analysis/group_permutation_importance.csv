@@ -1,0 +1,11 @@
+,AUC drop | full,sd | full,n features | full,AUC drop | significant set,sd | significant set,n features | significant set
+"SAG (Sep–Nov, timing, winter)",0.1692,0.032,3.0,0.1521,0.0353,1.0
+"Moisture / greenness (NDMI, NDVI)",0.0632,0.041,4.0,0.0516,0.0364,3.0
+"Red-edge / NIR (B6, B8A, NDRE timing)",0.0345,0.0206,3.0,0.0282,0.0173,1.0
+SWIR timing,0.0033,0.0035,2.0,,,
+Canopy height (ETH),0.0047,0.0056,2.0,0.0012,0.0052,1.0
+Radar (Sentinel-1),0.0016,0.0059,2.0,,,
+Landsat disturbance (nc_D_),0.0042,0.0104,4.0,0.0022,0.0097,2.0
+Harvest cycles (rh_),0.016,0.015,4.0,0.0228,0.0205,2.0
+"Forest maps (NFW, Hansen 2000)",0.0233,0.0235,2.0,0.0264,0.0264,2.0
+MapBiomas land history (lh_),0.0033,0.0093,3.0,0.0041,0.0075,1.0

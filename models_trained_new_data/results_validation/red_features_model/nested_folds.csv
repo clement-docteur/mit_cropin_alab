@@ -1,0 +1,6 @@
+fold,n selected,selected,dropped for VIF,QC val AUC (selected set)
+0,11,"['mm_SAG_win', 'nc_wi3_NDMI', 'nc_su3_NDMI', 'mm_B8A_win', 'nc_E_eth_sd50', 'nc_D_h_total_loss_px', 'nc_nfw', 'rh_s_std', 'rh_s_frac_below_forest', 'nc_hansen_tc2000', 'lh_n_changes']",['mm_B6_win'],0.9111111111111111
+1,13,"['mm_SAG_win', 'nc_wi3_NDMI', 'nc_su3_NDMI', 'mm_NDVI_win', 'mm_B8A_win', 'nc_E_eth_h', 'nc_E_eth_sd50', 'nc_D_years_continuous_forest', 'nc_D_h_total_loss_px', 'nc_nfw', 'rh_s_std', 'rh_s_frac_below_forest', 'lh_natural_run_years']",['mm_B6_win'],0.9255952380952381
+2,13,"['mm_SAG_win', 'nc_wi3_NDMI', 'nc_su3_NDMI', 'mm_NDVI_win', 'mm_B8A_win', 'nc_E_eth_sd50', 'nc_D_years_continuous_forest', 'nc_D_h_total_loss_px', 'nc_nfw', 'rh_s_std', 'rh_s_frac_below_forest', 'nc_hansen_tc2000', 'lh_natural_run_years']",['mm_B6_win'],0.9027972027972028
+3,11,"['mm_SAG_win', 'nc_wi3_NDMI', 'nc_su3_NDMI', 'mm_B8A_win', 'nc_E_eth_sd50', 'nc_F_VH_median', 'nc_D_h_total_loss_px', 'nc_nfw', 'rh_s_std', 'rh_s_frac_below_forest', 'lh_natural_run_years']",['mm_B6_win'],0.9526239067055393
+4,10,"['mm_SAG_win', 'nc_wi3_NDMI', 'nc_sg3_NDVI', 'mm_B8A_win', 'nc_E_eth_sd50', 'nc_D_h_total_loss_px', 'nc_nfw', 'rh_s_std', 'rh_s_frac_below_forest', 'lh_n_changes']",['mm_B6_win'],0.9016949152542373

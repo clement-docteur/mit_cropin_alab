@@ -1,0 +1,11 @@
+model,mb_test (south+southeast),qc_test (all),region_test (all)
+"Lasso LR (26, no lh_)",2,1,2127
+Lasso LR (29),2,1,2127
+"Neural net (26, no lh_)",2,1,2127
+Neural net (29),2,1,2127
+Red features: lasso LR,2,1,2004
+Red features: ridge LR,2,1,2004
+Red features: unpenalized LR,2,1,2004
+"Ridge LR (26, no lh_)",2,1,2127
+Ridge LR (29),2,1,2127
+SAG alone (Cropin),3,0,268
