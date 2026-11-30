@@ -1,0 +1,14 @@
+,unpenalized LR,ridge LR,lasso LR
+mm_SAG_win,-1.9667,-1.7475,-1.7692
+nc_wi3_NDMI,-2.0788,-1.7107,-1.739
+nc_su3_NDMI,0.6629,0.4292,0.4481
+mm_NDVI_win,0.545,0.3196,0.2667
+mm_B8A_win,-0.9866,-0.8421,-0.8424
+nc_E_eth_sd50,-0.2677,-0.2684,-0.2533
+nc_D_years_continuous_forest,-0.437,-0.3123,-0.2299
+nc_D_h_total_loss_px,-0.8035,-0.7553,-0.731
+nc_nfw,0.9622,0.9231,0.9389
+rh_s_std,-2.1148,-1.7142,-1.7935
+rh_s_frac_below_forest,1.0967,0.8006,0.8058
+nc_hansen_tc2000,0.4266,0.345,0.3203
+lh_natural_run_years,0.4698,0.4355,0.4032
