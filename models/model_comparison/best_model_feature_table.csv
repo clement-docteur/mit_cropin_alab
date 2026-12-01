@@ -1,0 +1,32 @@
+code,name,what,dir,share
+mm_SAG_win,SAG winter,SAG in winter (Apr–Sep),Plantation,20.69
+nc_B_SAG_SON,SAG Sep–Nov,"SAG in Sep–Nov: higher = flatter, darker green spectrum",Plantation,19.99
+nc_wi3_NDMI,NDMI winter,Moisture index NDMI in winter (Apr–Sep),Plantation,8.05
+nc_E_eth_sd50,ETH height spread (50 m),Spread of ETH canopy height within 50 m,Plantation,6.3
+nc_nfw,Natural Forests map 2020,Probability of natural forest in the Natural Forests of the World 2020 map,Forest,4.9
+nc_E_eth_h,ETH canopy height,ETH canopy height in 2020 at the point,Plantation,4.74
+mm_B8A_win,B8A near-infrared winter,Near-infrared reflectance (B8A) in winter; useful mainly as a correction to winter SAG,Plantation,4.12
+mm_B6_win,B6 red-edge winter,Red-edge reflectance (B6) in winter (Apr–Sep),Plantation,3.94
+rh_s_std,NBR variability since 1985,Year-to-year spread of the Landsat burn ratio (NBR) since 1985; cutting and regrowing makes it swing,Plantation,3.8
+nc_D_cc_n_breaks,Canopy-cover breaks,Number of breaks in the Landsat canopy-cover time series,Plantation,3.76
+nc_B_NDRE_phase_sin,Red-edge seasonal timing,Timing of the red-edge index (NDRE) seasonal peak,Forest,2.96
+mm_NDVI_win,NDVI winter,Vegetation index NDVI in winter (Apr–Sep),Plantation,2.37
+nc_hansen_tc2000,Hansen tree cover 2000,Hansen tree cover in 2000 at the point,Forest,2.22
+lh_n_changes,Land-use changes (MapBiomas),Number of class changes in the MapBiomas history,Plantation,2.03
+nc_D_h_total_loss_px,Hansen loss pixels (150 m),"Hansen tree-cover-loss pixels within 150 m, up to the as-of year",Plantation,1.97
+rh_n_cycles,Harvest cycles since 1985,Number of cut-and-regrow cycles detected in the Landsat record,Plantation,1.68
+nc_B_SWIR_phase_sin,SWIR seasonal timing (sin),Timing of the shortwave-infrared seasonal cycle (sine),Forest,1.43
+nc_su3_NDMI,NDMI summer,Moisture index NDMI in summer,Plantation,1.31
+nc_D_max_nbr_drop,Largest NBR drop,Largest year-to-year drop in the Landsat burn ratio (NBR): a clearing,Plantation,0.99
+nc_F_VHminusVV_median,Radar VH − VV,Sentinel-1 radar VH minus VV backscatter (median): canopy structure,Plantation,0.97
+nc_D_lt_n_vertices,LandTrendr segments,Number of LandTrendr trend changes in the Landsat history,Plantation,0.8
+rh_s_frac_below_forest,Share of years below forest,Share of years the NBR was below a typical forest level,Plantation,0.38
+nc_sg3_NDVI,NDVI growing season,Vegetation index NDVI over the growing season,Forest,0.28
+nc_B_SWIR_phase_cos,SWIR seasonal timing (cos),Timing of the shortwave-infrared seasonal cycle (cosine),Forest,0.18
+nc_F_VH_median,Radar VH,Sentinel-1 radar VH backscatter (median),Forest,0.09
+nc_D_years_continuous_forest,Years of continuous forest,Years the point has stayed forest without interruption (Landsat),Forest,0.03
+nc_B_SAG_phase_sin,SAG seasonal timing,Timing of the SAG seasonal peak (sine of its phase),Forest,0.0
+nc_D_ndvi_1985_89,NDVI 1985–89,Landsat NDVI at the start of the record (1985–89),Forest,0.0
+rh_abrupt_start,Abrupt start,The history starts with an abrupt change (clearing),Plantation,0.0
+lh_natural_run_years,Years natural (MapBiomas),Longest run of years mapped as natural vegetation by MapBiomas,Forest,0.0
+lh_ever_open,Ever open (MapBiomas),Mapped as open land at least once in the MapBiomas history,Plantation,0.0
