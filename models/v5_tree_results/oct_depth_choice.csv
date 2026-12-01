@@ -1,0 +1,11 @@
+features,depth,mean QC val AUC
+all,1,0.6689
+all,2,0.7647
+all,3,0.7713
+all,4,0.8325
+all,5,0.8383
+no lh_,1,0.6689
+no lh_,2,0.8147
+no lh_,3,0.7841
+no lh_,4,0.8513
+no lh_,5,0.8274

@@ -1,0 +1,13 @@
+model,vs,AUC difference,95% CI
+Random forest | all,Ridge LR | all,-0.009,"[-0.023, +0.004]"
+Random forest | all,SAG alone,0.066,"[+0.029, +0.100]"
+XGBoost | all,Ridge LR | all,-0.006,"[-0.024, +0.008]"
+XGBoost | all,SAG alone,0.068,"[+0.033, +0.102]"
+OCT | all,Ridge LR | all,-0.077,"[-0.110, -0.046]"
+OCT | all,SAG alone,-0.002,"[-0.048, +0.042]"
+Random forest | no lh_,Ridge LR | no lh_,-0.012,"[-0.028, +0.002]"
+Random forest | no lh_,SAG alone,0.062,"[+0.026, +0.096]"
+XGBoost | no lh_,Ridge LR | no lh_,-0.001,"[-0.015, +0.013]"
+XGBoost | no lh_,SAG alone,0.074,"[+0.038, +0.108]"
+OCT | no lh_,Ridge LR | no lh_,-0.068,"[-0.096, -0.041]"
+OCT | no lh_,SAG alone,0.007,"[-0.039, +0.049]"
