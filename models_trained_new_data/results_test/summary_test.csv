@@ -1,0 +1,12 @@
+model,caught | mb_test (south+southeast),caught | qc_test (all),caught | qc_test: November QC,caught | qc_test: old QC,caught | region_test (all),caught | region_test: centerwest,caught | region_test: north,caught | region_test: northeast,forest err | mb_test (south+southeast),forest err | qc_test (all),forest err | qc_test: November QC,forest err | qc_test: old QC,forest err | region_test (all),forest err | region_test: centerwest,forest err | region_test: north,forest err | region_test: northeast
+Ridge LR (29),0.886,0.582,0.583,0.581,0.87,0.892,0.632,0.898,0.009,0.051,0.0,0.071,0.001,0.001,0.0,0.002
+Lasso LR (29),0.891,0.618,0.625,0.616,0.87,0.892,0.632,0.898,0.011,0.051,0.0,0.071,0.001,0.003,0.0,0.003
+"Ridge LR (26, no lh_)",0.886,0.645,0.667,0.64,0.87,0.892,0.684,0.888,0.011,0.068,0.0,0.095,0.001,0.002,0.001,0.003
+"Lasso LR (26, no lh_)",0.857,0.609,0.625,0.605,0.87,0.892,0.684,0.888,0.011,0.051,0.0,0.071,0.001,0.002,0.001,0.002
+Neural net (29),0.714,0.609,0.625,0.605,0.72,0.855,0.368,0.673,0.004,0.0,0.0,0.0,0.0,0.0,0.0,0.001
+"Neural net (26, no lh_)",0.851,0.673,0.625,0.686,0.845,0.88,0.632,0.857,0.009,0.085,0.0,0.119,0.0,0.001,0.0,0.001
+SAG alone (Cropin),0.337,0.536,0.458,0.558,0.365,0.47,0.158,0.316,0.029,0.068,0.0,0.095,0.036,0.037,0.033,0.06
+Red features: unpenalized LR,0.909,0.618,0.625,0.616,0.865,0.892,0.684,0.878,0.008,0.034,0.0,0.048,0.001,0.002,0.001,0.002
+Red features: ridge LR,0.931,0.645,0.625,0.651,0.88,0.904,0.684,0.898,0.011,0.034,0.0,0.048,0.001,0.002,0.0,0.003
+Red features: lasso LR,0.931,0.645,0.625,0.651,0.885,0.904,0.684,0.908,0.012,0.034,0.0,0.048,0.001,0.002,0.0,0.003
+MapBiomas 10 m map,0.857,0.182,0.125,0.198,0.775,0.795,0.316,0.847,0.033,0.051,0.059,0.048,0.0,0.001,0.0,0.002
