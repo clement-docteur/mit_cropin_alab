@@ -4,7 +4,7 @@ Random forest | all,"max_features=sqrt, min_samples_leaf=5",0.21141236092844043
 XGBoost | all,"max_depth=3, n_estimators=200, min_child_weight=5",0.053494565188884735
 OCT | all,"depth 5, minbucket 20",0.0209513118318907
 Ridge LR | no lh_,C=0.1,0.053943779319524765
-Random forest | no lh_,"max_features=sqrt, min_samples_leaf=5",0.17168843776771991
+Random forest | no lh_,"max_features=sqrt, min_samples_leaf=5",0.1716884377677199
 XGBoost | no lh_,"max_depth=2, n_estimators=500, min_child_weight=5",0.048830796033144
 OCT | no lh_,"depth 4, minbucket 20",0.0225763650344592
 SAG alone,nc_A_SAG,-160.69761287742082

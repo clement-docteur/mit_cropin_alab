@@ -8,7 +8,7 @@
 #   score_<name>.csv    rows to score (same feature columns; any other column is ignored).
 # For every depth 1..max_depth the job fits one tree on train.csv and writes
 #   p_<name>.csv        P(y = 1) for each score file, one column per depth (`depth_1` ...);
-#   tree_depth_<d>_nodes.csv and importance_depth_<d>.csv (one row per node / feature), for plotting.
+#   tree_depth_<d>_nodes.csv (one row per node), for drawing the tree.
 # Depth is NOT chosen here: the notebook picks it on the QC out-of-fold AUC, like the other models.
 # For each fit, IAI tunes the complexity penalty `cp` on an internal split of that job's training rows.
 
@@ -51,7 +51,6 @@ for job in sort(filter(d -> isdir(joinpath(root, d)), readdir(root)))
             end
         end
         CSV.write(joinpath(dir, "tree_depth_$(depth)_nodes.csv"), tree_nodes(lnr))
-        CSV.write(joinpath(dir, "importance_depth_$(depth).csv"), IAI.variable_importance(lnr))
         println("$job depth $depth: $(IAI.get_num_nodes(lnr)) nodes, $(round(t, digits=1)) s")
         flush(stdout)
     end
