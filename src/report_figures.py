@@ -124,8 +124,9 @@ def test_protocol():
     box(ax, 6.2, 2.6, 1.5, 1.1, "Freeze\nmodel and\ncutoff", PAL["plantation"], fs=10)
     arrow(ax, (4.95, 2.6), (5.42, 2.6))
     tests = [("qc_test", "169 held-out Cropin alerts\n≥ 1.4 km from training alerts"),
-             ("mb_test", "1,010 held-out MapBiomas\npoints, south + southeast"),
-             ("region_test", "25,757 MapBiomas points in\nregions never trained on")]
+             # scored counts: points passing the v5 feature table's filter_pass (932 of 1,010; 24,680 of 25,757)
+             ("mb_test", "932 held-out MapBiomas\npoints, south + southeast"),
+             ("region_test", "24,680 MapBiomas points in\nregions never trained on")]
     for i, (name, desc) in enumerate(tests):
         y = 3.75 - i * 1.15
         box(ax, 8.6, y, 2.5, 0.95, f"{name}\n", "#EFE6E8", tc=PAL["plantation"], fs=10)
