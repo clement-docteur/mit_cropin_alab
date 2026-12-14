@@ -10,3 +10,5 @@ jupyter==1.1.1
 nbconvert==7.17.2
 nbformat==5.11.1
 ipykernel==7.3.0
+tifffile==2025.5.10
+imagecodecs==2025.3.30

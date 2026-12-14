@@ -1,0 +1,51 @@
+model,features,max_features,min_samples_leaf,mean QC val AUC,max_depth,n_estimators,min_child_weight
+Random forest,all,sqrt,1.0,0.9159,,,
+Random forest,all,sqrt,5.0,0.9172,,,
+Random forest,all,sqrt,20.0,0.9166,,,
+Random forest,all,0.33,1.0,0.9143,,,
+Random forest,all,0.33,5.0,0.9157,,,
+Random forest,all,0.33,20.0,0.9136,,,
+Random forest,all,0.6,1.0,0.9088,,,
+Random forest,all,0.6,5.0,0.9087,,,
+Random forest,all,0.6,20.0,0.9075,,,
+XGBoost,all,,,0.9199,2.0,200.0,1.0
+XGBoost,all,,,0.9192,2.0,200.0,5.0
+XGBoost,all,,,0.9256,2.0,500.0,1.0
+XGBoost,all,,,0.9235,2.0,500.0,5.0
+XGBoost,all,,,0.9263,3.0,200.0,1.0
+XGBoost,all,,,0.9269,3.0,200.0,5.0
+XGBoost,all,,,0.9231,3.0,500.0,1.0
+XGBoost,all,,,0.9219,3.0,500.0,5.0
+XGBoost,all,,,0.924,4.0,200.0,1.0
+XGBoost,all,,,0.9215,4.0,200.0,5.0
+XGBoost,all,,,0.9196,4.0,500.0,1.0
+XGBoost,all,,,0.9186,4.0,500.0,5.0
+XGBoost,all,,,0.9163,6.0,200.0,1.0
+XGBoost,all,,,0.9179,6.0,200.0,5.0
+XGBoost,all,,,0.9183,6.0,500.0,1.0
+XGBoost,all,,,0.9178,6.0,500.0,5.0
+Random forest,no lh_,sqrt,1.0,0.9153,,,
+Random forest,no lh_,sqrt,5.0,0.9172,,,
+Random forest,no lh_,sqrt,20.0,0.9125,,,
+Random forest,no lh_,0.33,1.0,0.9074,,,
+Random forest,no lh_,0.33,5.0,0.912,,,
+Random forest,no lh_,0.33,20.0,0.914,,,
+Random forest,no lh_,0.6,1.0,0.9047,,,
+Random forest,no lh_,0.6,5.0,0.9093,,,
+Random forest,no lh_,0.6,20.0,0.9068,,,
+XGBoost,no lh_,,,0.9206,2.0,200.0,1.0
+XGBoost,no lh_,,,0.9197,2.0,200.0,5.0
+XGBoost,no lh_,,,0.9267,2.0,500.0,1.0
+XGBoost,no lh_,,,0.9281,2.0,500.0,5.0
+XGBoost,no lh_,,,0.9242,3.0,200.0,1.0
+XGBoost,no lh_,,,0.9245,3.0,200.0,5.0
+XGBoost,no lh_,,,0.9271,3.0,500.0,1.0
+XGBoost,no lh_,,,0.926,3.0,500.0,5.0
+XGBoost,no lh_,,,0.9202,4.0,200.0,1.0
+XGBoost,no lh_,,,0.9251,4.0,200.0,5.0
+XGBoost,no lh_,,,0.9206,4.0,500.0,1.0
+XGBoost,no lh_,,,0.9222,4.0,500.0,5.0
+XGBoost,no lh_,,,0.9206,6.0,200.0,1.0
+XGBoost,no lh_,,,0.922,6.0,200.0,5.0
+XGBoost,no lh_,,,0.9211,6.0,500.0,1.0
+XGBoost,no lh_,,,0.9192,6.0,500.0,5.0

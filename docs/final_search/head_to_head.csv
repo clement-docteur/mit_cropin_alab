@@ -1,0 +1,13 @@
+model,trained as,AUC,95% CI,lockbox rule: forests hidden,lockbox rule: caught,caught @ 0 forests,caught @ 1 forests,caught @ 3 forests,caught @ 6 forests
+GAM on team pool + QC alerts (r=0.25),"spline GAM, r=0.25",0.937,0.91-0.96,3/59,115/148,83.0,101.0,115.0,129.0
+I2 + QC alerts (r=0.25),"L1 logistic, r=0.25",0.93,0.90-0.96,4/59,112/148,79.0,105.0,109.0,126.0
+Clement lasso,"Clement: train MB dev + QC dev, 10 features",0.922,0.89-0.95,5/59,113/148,78.0,92.0,109.0,117.0
+Clement ridge,"Clement: train MB dev + QC dev, 10 features",0.922,0.89-0.95,5/59,113/148,78.0,92.0,109.0,117.0
+"Random forest, team pool (like Julia's B1)","random forest, r=0.0",0.914,0.88-0.95,1/59,62/148,43.0,88.0,107.0,116.0
+Sentinel-2 GAM + QC alerts (r=1),"spline GAM, r=1.0",0.91,0.86-0.95,4/59,108/148,70.0,94.0,98.0,121.0
+"I2 (team, MapBiomas only)","L1 logistic, r=0.0",0.874,0.82-0.92,2/59,66/148,31.0,64.0,91.0,96.0
+Meera's 6,"L2 logistic (fixed set), r=0.0",0.871,0.81-0.93,6/59,110/148,32.0,47.0,82.0,117.0
+Lean 4 (Nathan),"L2 logistic (fixed set), r=0.0",0.839,0.79-0.89,1/59,73/148,19.0,73.0,85.0,92.0
+Clement CART,"Clement: train MB dev + QC dev, 10 features",0.827,0.77-0.88,4/59,94/148,35.0,77.0,91.0,99.0
+SAG (Cropin),"raw score, no training",0.825,0.76-0.89,3/59,76/148,26.0,57.0,85.0,99.0
+MapBiomas 10 m map,yes/no map,0.584,0.55-0.63,0/59,25/148,,,,

@@ -1,0 +1,6 @@
+model,features used,held-back AUC,team cutoff: forest errors,team cutoff: recall,alert cutoff: forest errors,alert cutoff: recall
+SAG (Cropin),1,0.825 [0.76-0.89],3/59 (0.02-0.14),53%,-,-
+"I2 (team, as run)",14,0.875 [0.82-0.92],2/59 (0.01-0.12),50%,-,-
+"Meera 6 (team windows, r=0)",6,0.871 [0.81-0.93],6/59 (0.05-0.20),76%,-,-
+best interpretable: spline GAM | S2 | r=1.0,12,0.910 [0.86-0.95],4/59 (0.03-0.16),71%,1/59 (0.00-0.09),55%
+best black box: random forest | NO_MB | r=1.0,30,0.925 [0.90-0.96],3/59 (0.02-0.14),78%,1/59 (0.00-0.09),63%
