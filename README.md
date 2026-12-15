@@ -1,47 +1,38 @@
-# MIT Analytics Lab × Cropin: telling plantations from natural forest in southern Brazil
+# Telling plantations from natural forest in southern Brazil
 
-Under the EU Deforestation Regulation (EUDR), Cropin's forest layer raises clearing alerts.
-Many of them are routine **plantation harvests** (eucalyptus and pine), not deforestation. This
-project builds an interpretable, 10 m plantation-probability layer for Paraná, Santa Catarina and
-Rio Grande do Sul, to cut those false alarms **without hiding real deforestation**.
+Under the EU Deforestation Regulation (EUDR), land that was forest in December 2020 and is cleared later cannot
+enter EU supply chains. Cropin's forest layer raises an alert when forest is cleared, but many of these alerts are
+routine **plantation harvests** (eucalyptus and pine), not deforestation.
 
-Team: Meera Mehta, Julia Hansen, Clement Docteur, Nathan Chu · Mentor: Raphael Raux · Sponsor: Cropin
+This project builds models that score each alert as plantation or natural forest from satellite features, for
+Paraná, Santa Catarina and Rio Grande do Sul. The goal is to remove as many plantation false alarms as possible
+while calling **at most 5% of real forests plantation**, so that real deforestation is not hidden.
 
-> ⚠️ This repository is **public**. Cropin data (QC polygons and everything exported from them)
-> and the large MapBiomas validation file are **never committed**. See `data/README.md`.
-
-## Repository map
-| Path | What |
+## Repository
+| Folder | Contents |
 |---|---|
-| `data_exploration/` | Teammates' Earth Engine exploration scripts, QC map and first notebook |
-| `gee/` | Earth Engine scripts behind the QC error analysis, plus `gee/cropin/` (Cropin's own forest layer and SAG code) |
-| `data/` | Data folders (local only) and the data dictionary `data/README.md` |
-| `src/` | Python helpers and the MapBiomas reference-subset builder |
-| `notebooks/` | Reproducible analysis notebooks |
-| `figures/` | Charts written by the notebooks |
-| `docs/` | Written summaries |
+| [`Feature_Extraction/`](Feature_Extraction/) | Earth Engine scripts and Python scripts that build the feature table, plus the data dictionary |
+| [`Models/`](Models/) | One folder per model (logistic regression, neural network, random forest, XGBoost, optimal classification tree), with code, results and figures |
 
-<!-- Teammates: add your own sections below or above this line. -->
+## Data
+All models use `master_features_v5.csv`: 4,054 training rows (3,662 MapBiomas points in the south and southeast,
+392 Cropin QC polygons) and three test sets. It holds Cropin's confidential QC labels and locations, so it is not
+in this repository, and the code can only be rerun with access to it. To rerun the models, place it at
+`Models/data/master_features_v5.csv`. Rebuilding the table itself needs the inputs listed in
+[`Feature_Extraction/README.md`](Feature_Extraction/README.md).
 
-## QC error analysis and SAG validation (Meera)
-**What it answers.** Why do Cropin's alerts include plantations, what separates them from real
-deforestation, and does Cropin's SAG plantation signal work on labelled cases?
-
-- **One-page summary for the team:** [`docs/eda_findings.md`](docs/eda_findings.md)
-- **Notebook 01:** [`notebooks/01_qc_error_analysis.ipynb`](notebooks/01_qc_error_analysis.ipynb). The MapBiomas benchmark, six single-feature findings and a combined model. Statistics: Mann–Whitney / Fisher, bootstrap CIs, Holm correction, spatially blocked CV, nested threshold.
-- **Notebook 02:** [`notebooks/02_cropin_layers_and_SAG.ipynb`](notebooks/02_cropin_layers_and_SAG.ipynb). Cropin's forest layer and MapBiomas 10 m benchmarks, the first SAG validation, Meta 1 m height, and SAG added to the model.
-- **Notebook 03:** [`notebooks/03_sag_on_mapbiomas_reference.ipynb`](notebooks/03_sag_on_mapbiomas_reference.ipynb). SAG tested on 2,290 independent MapBiomas reference points, and whether its cutoff transfers to the QC set.
-- **Notebook 04:** [`notebooks/04_s2_bands_by_month.ipynb`](notebooks/04_s2_bands_by_month.ipynb). Every Sentinel-2 band (including SWIR B11/B12) in every month, on both sets, and whether the extra bands add anything beyond SAG.
-- **Earth Engine:** `gee/02_qc_error_analysis_export.js`, `gee/03_cropin_layers_and_SAG_qc_export.js` `gee/04_sag_mapbiomas_ref_export.js` and `gee/05_s2_bands_by_month_export.js` produce the CSVs. Cropin's scripts are explained in `gee/cropin/README.md`.
-
-### Rerun
+## Setup
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-# put the data files in data/ as described in data/README.md (ask Meera)
-.venv/bin/python src/build_mapbiomas_ref_south.py          # optional: rebuild and check the reference subset
-.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/01_qc_error_analysis.ipynb
-.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/02_cropin_layers_and_SAG.ipynb
-.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/03_sag_on_mapbiomas_reference.ipynb
-.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/04_s2_bands_by_month.ipynb
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 ```
-Seeds are fixed, so the notebooks reproduce exactly. Each takes under a minute.
+The optimal classification tree also needs Julia with the Interpretable AI system image and licence
+(see [`Models/README.md`](Models/README.md)).
+
+## Running
+Each model is a notebook that runs top to bottom from its own folder, for example:
+```bash
+cd Models/logistic_regression
+jupyter nbconvert --to notebook --execute --inplace ridge_lasso_lr.ipynb
+```
+Seeds are fixed, so rerunning a notebook reproduces its results and figures.

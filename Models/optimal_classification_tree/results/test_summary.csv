@@ -1,0 +1,5 @@
+model,caught | mb_test (south+southeast),caught | qc_test (all),caught | region_test (all),forest err | mb_test (south+southeast),forest err | qc_test (all),forest err | region_test (all),AUC | mb_test (south+southeast),AUC | qc_test (all),AUC | region_test (all)
+OCT | all,0.429,0.309,0.255,0.013,0.085,0.0,0.97,0.742,0.987
+OCT | no lh_,0.451,0.636,0.27,0.015,0.051,0.0,0.971,0.875,0.989
+SAG alone,0.337,0.536,0.365,0.029,0.068,0.036,0.845,0.824,0.792
+MapBiomas 10 m map,0.857,0.182,0.775,0.033,0.051,0.0,,,

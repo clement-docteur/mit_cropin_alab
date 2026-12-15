@@ -1,26 +1,22 @@
-CROPIN-MIT-DATA/
+# Data stays local: the feature table holds confidential QC labels and locations
+Models/data/*
+!Models/data/README.md
 Master Data/
-# ---- Local-only folders and files ----
-_handoff/
-CLAUDE.local.md
-AGENTS.md
+master_features_*.csv
+master_alphaearth_*.csv
+*.geojson
+work/
+
+# Python / Jupyter / OS
 .venv/
-
-# ---- Sponsor (Cropin) data: the repo is PUBLIC, so data stays local ----
-# Each data folder keeps only its README.md in git. See data/README.md.
-data/raw/mapbiomas_validation/*
-!data/raw/mapbiomas_validation/README.md
-data/raw/cropin_qc/*
-!data/raw/cropin_qc/README.md
-data/gee_assets/*
-!data/gee_assets/README.md
-data/gee_exports/*
-!data/gee_exports/README.md
-data/processed/*
-!data/processed/README.md
-
-# ---- Python / Jupyter / OS ----
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+*.pkl
 .DS_Store
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+
+# Trained models (derived from the confidential data; share privately)
+saved_models/

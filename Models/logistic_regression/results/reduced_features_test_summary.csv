@@ -1,0 +1,6 @@
+model,caught | mb_test (south+southeast),caught | qc_test (all),caught | region_test (all),forest err | mb_test (south+southeast),forest err | qc_test (all),forest err | region_test (all),AUC | mb_test (south+southeast),AUC | qc_test (all),AUC | region_test (all)
+Reduced features: Unpenalized LR,0.909,0.618,0.865,0.008,0.034,0.001,0.996,0.899,0.996
+Reduced features: Ridge LR,0.931,0.645,0.88,0.011,0.034,0.001,0.996,0.899,0.997
+Reduced features: Lasso LR,0.931,0.645,0.885,0.012,0.034,0.001,0.996,0.901,0.997
+SAG alone,0.337,0.536,0.365,0.029,0.068,0.036,0.845,0.824,0.792
+MapBiomas 10 m map,0.857,0.182,0.775,0.033,0.051,0.0,,,
