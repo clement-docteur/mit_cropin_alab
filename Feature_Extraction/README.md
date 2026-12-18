@@ -1,9 +1,15 @@
 # Feature extraction
 
-This folder builds `master_features_v5.csv`, the table every model is trained on. Each row is a labelled point
-(natural forest or plantation) with 29 model features. Column definitions, how the rows and test sets were chosen, and known issues are in
-[`Master feature table v5 - Data Dictionary.pdf`](Master%20feature%20table%20v5%20-%20Data%20Dictionary.pdf);
-[`Master feature table v5 - README.pdf`](Master%20feature%20table%20v5%20-%20README.pdf) is a one-page guide to the table.
+This folder documents how `master_features_v5.csv`, the table every model is trained on, was built. Each row is a
+labelled point (natural forest or plantation) with 29 model features.
+
+- To rerun the models, you do not need this folder: the table is already in [`Models/data/`](../Models/data/).
+- To build features for new alerts, start from the QC pipeline here (steps 3 and 4); see
+  [`Models/final_model/README.md`](../Models/final_model/README.md) for what to change.
+
+Every column, how the rows and test sets were chosen, and known issues are described in the
+[data dictionary](Master%20feature%20table%20v5%20-%20Data%20Dictionary.pdf). The
+[one-page README](Master%20feature%20table%20v5%20-%20README.pdf) is a short guide to the table.
 
 | Folder | Contents |
 |---|---|

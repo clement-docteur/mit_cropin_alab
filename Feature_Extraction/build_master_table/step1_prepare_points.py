@@ -7,7 +7,7 @@ Label rule (same as the south): MapBiomas class 3 (forest) or 9 (plantation) in 
 
 Usage:
   python step1_prepare_points.py <mapbiomas_85k_points_validation.dbf> <south mb_points_all.csv> <out folder>
-Writes (keep local, they hold labels):
+Writes:
   points_brazil.csv   one row per point, with label, split, block, region, biome and Earth Engine chunk
   points_upload.csv   uid, longitude, latitude, chunk only -> upload as a table asset for step 2
 """

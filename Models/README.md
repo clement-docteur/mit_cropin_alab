@@ -12,7 +12,7 @@ model is trained and evaluated the same way, so the results can be compared dire
 | `optimal_classification_tree/` | `optimal_classification_tree.ipynb`: a single interpretable tree (Interpretable AI) · `budget_aware_oct.ipynb`: the same tree tuned for plantations caught at the 5% forest-error limit · `train_oct.jl`: the Julia script that fits the trees |
 | `common.py` | Shared code: data loading, folds, sample weights, the cutoff rule, metrics and plots |
 | `data/` | `master_features_v5.csv`, the feature table |
-| `final_model/` | The final model as plain numbers (`final_model.json`) and `predict.py` to score new points |
+| `final_model/` | The final model as plain numbers (`final_model.json`), `predict.py` to score new points, and a README on how to use them |
 
 Each model folder has `results/` (aggregate CSVs) and `figures/` (PNGs), both written by its notebooks. Running a
 notebook also writes `saved_models/` with the trained models (see below); it is not in the repository.
@@ -25,15 +25,17 @@ notebook also writes `saved_models/` with the trained models (see below); it is 
   other rows except MapBiomas points in the same 0.5° cell. All tuning uses these folds only.
 - **Feature sets:** all 29 features, and the 26 without the MapBiomas-derived `lh_` features (these are circular on
   MapBiomas points).
-- **Cutoff:** the highest score at which at most 5% of the QC training forests are called plantation, chosen in
-  cross-validation and then frozen.
+- **Cutoff:** a point is called plantation when its forest score is below the cutoff. The cutoff is the highest
+  value at which at most 5% of the QC training forests are called plantation, chosen in cross-validation and then
+  frozen.
 - **Test sets, scored once at the end:** `qc_test` (169 QC polygons, spatially separated from training), `mb_test`
   (932 MapBiomas points in the south and southeast) and `region_test` (24,680 MapBiomas points in regions never
   used in training).
 - **Baselines:** SAG alone (Cropin's plantation index) and the MapBiomas 10 m map.
 
 **Metrics.** *AUC*: the chance that a randomly chosen forest scores higher than a randomly chosen plantation (0.5 =
-coin flip, 1 = perfect). *Plantations caught*: share of real plantations called plantation (false alarms removed).
+coin flip, 1 = perfect). *Plantations caught*: share of real plantations called plantation (on Cropin's alerts, the false alarms that
+would be cleared).
 *Forest error*: share of real forests called plantation (deforestation that would be hidden).
 
 ## Results
@@ -62,8 +64,8 @@ The budget-aware tree (26 features, no `lh_`) catches 66% of plantations in vali
 are in each folder's `results/`.
 
 **Caveats.** Every model except the single tree beats SAG alone and the MapBiomas map in cross-validation, and the
-linear, neural, random forest and boosted models are within about 0.01 AUC of each other. The QC test set is small (59 forests), so one forest is 1.7
-percentage points of forest error, and zero errors still allow a true rate of up to about 6%. Cropin's QC labels
+linear, neural, random forest and boosted models are within about 0.01 AUC of each other. The QC test set is
+small (59 forests), so one forest is 1.7 percentage points of forest error, and zero errors still allow a true rate of up to about 6%. Cropin's QC labels
 rely partly on SAG, which favours SAG on QC data; the MapBiomas test sets are the fairer comparison, but the `lh_`
 features and the MapBiomas map are circular there.
 
@@ -75,8 +77,8 @@ reproduces the `mb_test` and `region_test` results above exactly (93.1% and 88.0
 0.1% of forests called plantation). The `qc_test` numbers come from a separate fit that leaves out the 207
 MapBiomas rows next to `qc_test`, so they are not reproduced by this file.
 
-**Every model** can also be saved by its notebook. Each notebook ends by saving its final models and frozen cutoffs to `saved_models/` in its folder. Every model has
-two fits: `for_qc_test` and `for_mb_region` (all training rows). Use `for_mb_region` to score new polygons:
+**Every model** can also be saved by its notebook. Each notebook ends by saving its final models and frozen
+cutoffs to `saved_models/` in its folder. Every model has two fits: `for_qc_test` and `for_mb_region` (all training rows). Use `for_mb_region` to score new polygons:
 ```python
 import joblib
 saved = joblib.load("saved_models/ridge_lasso_models.pkl")   # first run the notebook's setup and model-class cells

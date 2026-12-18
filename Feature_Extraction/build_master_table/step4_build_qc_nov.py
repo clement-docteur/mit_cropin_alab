@@ -8,7 +8,7 @@
 
 Usage:
   python step4_build_qc_nov.py <folder with the 8 exports> <master_features_v3.csv> <qc_nov_points.csv> <out folder>
-Writes (holds labels: keep local): qc_nov_features.csv, qc_nov_check.csv
+Writes: qc_nov_features.csv, qc_nov_check.csv
 """
 import os
 import sys

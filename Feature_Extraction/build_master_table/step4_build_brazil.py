@@ -7,7 +7,7 @@ Usage:
   python step4_build_brazil.py <exports folder> <points_brazil.csv> <out folder>
 The exports folder holds m10_<chunk>.csv, static_<chunk>.csv, l30_<chunk>.csv and hansen.csv. Chunks without an m10
 file are skipped (in our run the south came from master table v3 instead).
-Writes (holds labels: keep local): brazil_features.csv, brazil_alphaearth.csv
+Writes: brazil_features.csv, brazil_alphaearth.csv
 """
 import glob
 import os
