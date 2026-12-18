@@ -54,7 +54,7 @@ Every feature must use imagery only up to the **as-of year**: the year before th
 features are medians over the three years up to and including the as-of year. Features computed after the
 clearing describe bare ground and give wrong scores.
 
-There is no ready-made script for new alerts yet. The closest starting point is the QC pipeline in
+This repository does not include a script that builds features for new alerts. The closest starting point is the QC pipeline in
 [`Feature_Extraction/`](../../Feature_Extraction/) (`step3_qc_nov_script.py`, `qc_nov_template.js`, and
 `step4_build_qc_nov.py`), which built these features for Cropin's November QC alerts. To use it for new alerts:
 

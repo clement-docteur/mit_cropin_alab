@@ -65,9 +65,9 @@ are in each folder's `results/`.
 
 **Caveats.** Every model except the single tree beats SAG alone and the MapBiomas map in cross-validation, and the
 linear, neural, random forest and boosted models are within about 0.01 AUC of each other. The QC test set is
-small (59 forests), so one forest is 1.7 percentage points of forest error, and zero errors still allow a true rate of up to about 6%. Cropin's QC labels
-rely partly on SAG, which favours SAG on QC data; the MapBiomas test sets are the fairer comparison, but the `lh_`
-features and the MapBiomas map are circular there.
+small (59 forests), so one forest is 1.7 percentage points of forest error, and zero errors still allow a true rate of up to about 6%. SAG may have played a part
+in how some QC alerts were flagged or checked, which could favour SAG on QC data. The MapBiomas test sets give a
+second view, but the `lh_` features and the MapBiomas map are circular there.
 
 ## Saved models
 **The final model** is committed in `final_model/` as plain numbers (feature medians, means, standard deviations,
