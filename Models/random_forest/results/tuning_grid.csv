@@ -1,0 +1,19 @@
+features,max_features,min_samples_leaf,mean QC val AUC
+all,sqrt,1,0.9172
+all,sqrt,5,0.9207
+all,sqrt,20,0.9169
+all,0.33,1,0.9157
+all,0.33,5,0.9176
+all,0.33,20,0.9154
+all,0.6,1,0.9113
+all,0.6,5,0.9136
+all,0.6,20,0.9094
+no lh_,sqrt,1,0.913
+no lh_,sqrt,5,0.9169
+no lh_,sqrt,20,0.9157
+no lh_,0.33,1,0.9098
+no lh_,0.33,5,0.915
+no lh_,0.33,20,0.9147
+no lh_,0.6,1,0.9035
+no lh_,0.6,5,0.9082
+no lh_,0.6,20,0.9111

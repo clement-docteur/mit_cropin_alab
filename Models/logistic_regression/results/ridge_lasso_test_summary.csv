@@ -1,0 +1,7 @@
+model,caught | mb_test (south+southeast),caught | qc_test (all),caught | region_test (all),forest err | mb_test (south+southeast),forest err | qc_test (all),forest err | region_test (all),AUC | mb_test (south+southeast),AUC | qc_test (all),AUC | region_test (all)
+Ridge LR | all,0.886,0.582,0.87,0.009,0.051,0.001,0.996,0.901,0.995
+Lasso LR | all,0.891,0.618,0.87,0.011,0.051,0.001,0.996,0.897,0.994
+Ridge LR | no lh_,0.886,0.645,0.87,0.011,0.068,0.001,0.996,0.9,0.993
+Lasso LR | no lh_,0.857,0.609,0.87,0.011,0.051,0.001,0.996,0.897,0.993
+SAG alone,0.337,0.536,0.365,0.029,0.068,0.036,0.845,0.824,0.792
+MapBiomas 10 m map,0.857,0.182,0.775,0.033,0.051,0.0,,,
