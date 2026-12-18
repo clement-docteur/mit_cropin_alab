@@ -261,7 +261,7 @@ def save_models(models, cutoffs, path):
 
     Each model has two fits: "for_qc_test" (without the MapBiomas rows near qc_test) and "for_mb_region" (all
     training rows). Use "for_mb_region" for new polygons: plantation when model.predict(d) < cutoff.
-    The file holds trained models, so keep it out of git and share it privately.
+    The file holds trained models, so keep it out of git (it is large); the final model is also in Models/final_model/.
     """
     os.makedirs(os.path.dirname(path), exist_ok=True)
     joblib.dump({"models": models, "cutoffs": cutoffs}, path)

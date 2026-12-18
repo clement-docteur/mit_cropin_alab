@@ -11,7 +11,8 @@ model is trained and evaluated the same way, so the results can be compared dire
 | `xgboost/` | `xgboost.ipynb` |
 | `optimal_classification_tree/` | `optimal_classification_tree.ipynb`: a single interpretable tree (Interpretable AI) · `budget_aware_oct.ipynb`: the same tree tuned for plantations caught at the 5% forest-error limit · `train_oct.jl`: the Julia script that fits the trees |
 | `common.py` | Shared code: data loading, folds, sample weights, the cutoff rule, metrics and plots |
-| `data/` | Put `master_features_v5.csv` here (not in the repository) |
+| `data/` | `master_features_v5.csv`, the feature table |
+| `final_model/` | The final model as plain numbers (`final_model.json`) and `predict.py` to score new points |
 
 Each model folder has `results/` (aggregate CSVs) and `figures/` (PNGs), both written by its notebooks. Running a
 notebook also writes `saved_models/` with the trained models (see below); it is not in the repository.
@@ -38,11 +39,17 @@ coin flip, 1 = perfect). *Plantations caught*: share of real plantations called 
 ## Results
 Validation is cross-validation on the 392 QC training polygons. Test numbers use the cutoff frozen in validation.
 
-| Model (29 features) | Val AUC | Val caught | qc_test caught | qc_test forest error | mb_test caught | mb_test forest error | region_test forest error |
+**Final model:** the reduced-feature ridge LR (13 features, chosen by backward elimination) is the model in our final
+report. On `qc_test` it catches 71 of 110 plantations (64.5%) and calls 2 of 59 forests plantation (3.4%); its AUC is
+0.899 on `qc_test`, 0.996 on `mb_test`, and 0.997 on `region_test`. The final report gives the plantation count as 70
+of 110; the code gives 71, and the numbers here come straight from the code
+(`logistic_regression/results/reduced_features_test_results.csv`).
+
+| Model (29 features unless noted) | Val AUC | Val caught | qc_test caught | qc_test forest error | mb_test caught | mb_test forest error | region_test forest error |
 |---|---|---|---|---|---|---|---|
 | Ridge LR | 0.925 | 63% | 58% | 5.1% | 89% | 0.9% | 0.1% |
 | Lasso LR | 0.924 | 64% | 62% | 5.1% | 89% | 1.1% | 0.1% |
-| Reduced-feature ridge LR | 0.917 | 68% | 64% | 3.4% | 93% | 1.1% | 0.1% |
+| **Reduced-feature ridge LR (13 features, final model)** | 0.917 | 68% | 64% | 3.4% | 93% | 1.1% | 0.1% |
 | Neural net | 0.923 | 55% | 61% | 0.0% | 71% | 0.4% | 0.0% |
 | Random forest | 0.916 | 64% | 72% | 6.8% | 87% | 1.1% | 0.0% |
 | XGBoost | 0.921 | 55% | 63% | 3.4% | 85% | 0.7% | 0.0% |
@@ -61,7 +68,14 @@ rely partly on SAG, which favours SAG on QC data; the MapBiomas test sets are th
 features and the MapBiomas map are circular there.
 
 ## Saved models
-Each notebook ends by saving its final models and frozen cutoffs to `saved_models/` in its folder. Every model has
+**The final model** is committed in `final_model/` as plain numbers (feature medians, means, standard deviations,
+coefficients, intercept and cutoff) with `predict.py`, which needs only NumPy and pandas. It is the
+`for_mb_region` fit of the reduced-feature ridge LR (all training rows, C = 0.1). Refitting it from these numbers
+reproduces the `mb_test` and `region_test` results above exactly (93.1% and 88.0% of plantations caught; 1.1% and
+0.1% of forests called plantation). The `qc_test` numbers come from a separate fit that leaves out the 207
+MapBiomas rows next to `qc_test`, so they are not reproduced by this file.
+
+**Every model** can also be saved by its notebook. Each notebook ends by saving its final models and frozen cutoffs to `saved_models/` in its folder. Every model has
 two fits: `for_qc_test` and `for_mb_region` (all training rows). Use `for_mb_region` to score new polygons:
 ```python
 import joblib
@@ -70,8 +84,8 @@ model, cutoff = saved["models"]["Ridge LR | all"]["for_mb_region"], saved["cutof
 is_plantation = model.predict(new_polygons) < cutoff          # new_polygons: a DataFrame with the feature columns
 ```
 The trees are saved as Interpretable AI `.json` files (load in Julia with `IAI.read_json`), with the median fill
-values and cutoffs in a `.pkl`. The saved models are derived from the confidential training data, so share them
-privately rather than committing them.
+values and cutoffs in a `.pkl`. These pickles are not committed: they are large and need the notebook's own
+classes to load.
 
 ## Running
 From a model folder, run its notebook top to bottom, e.g.

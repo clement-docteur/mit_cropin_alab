@@ -1,0 +1,101 @@
+{
+  "model": "Reduced-feature ridge logistic regression (final model in the report)",
+  "target": "probability of natural forest (1 - this = probability of plantation)",
+  "rule": "call a point plantation when forest_probability < cutoff",
+  "trained_on": "all 4,054 training rows of master_features_v5.csv (the for_mb_region fit), C = 0.1",
+  "cutoff": 0.07281061950997735,
+  "intercept": 0.7705068588256836,
+  "features": [
+    {
+      "name": "mm_SAG_win",
+      "median_fill": 160.70605540252555,
+      "mean": 160.53635906496666,
+      "sd": 6.187006033147059,
+      "coef_per_sd": -1.7474921941757202
+    },
+    {
+      "name": "nc_wi3_NDMI",
+      "median_fill": 0.31489074545721574,
+      "mean": 0.30265582650590256,
+      "sd": 0.12781410743893437,
+      "coef_per_sd": -1.7106815576553345
+    },
+    {
+      "name": "nc_su3_NDMI",
+      "median_fill": 0.3381063218086604,
+      "mean": 0.33269207390587796,
+      "sd": 0.08873784656320703,
+      "coef_per_sd": 0.42922136187553406
+    },
+    {
+      "name": "mm_NDVI_win",
+      "median_fill": 0.8459278201642189,
+      "mean": 0.8254801611539426,
+      "sd": 0.07897723170763958,
+      "coef_per_sd": 0.31963303685188293
+    },
+    {
+      "name": "mm_B8A_win",
+      "median_fill": 0.2715,
+      "mean": 0.27801862977958985,
+      "sd": 0.057903878496336394,
+      "coef_per_sd": -0.8420786261558533
+    },
+    {
+      "name": "nc_E_eth_sd50",
+      "median_fill": 1.288453221321106,
+      "mean": 1.585277493720039,
+      "sd": 1.0795008329982767,
+      "coef_per_sd": -0.26841384172439575
+    },
+    {
+      "name": "nc_D_years_continuous_forest",
+      "median_fill": 25.0,
+      "mean": 21.261223482979773,
+      "sd": 7.191207087911907,
+      "coef_per_sd": -0.31234031915664673
+    },
+    {
+      "name": "nc_D_h_total_loss_px",
+      "median_fill": 0.503921568627451,
+      "mean": 10.239899590818075,
+      "sd": 19.919316964265963,
+      "coef_per_sd": -0.7552637457847595
+    },
+    {
+      "name": "nc_nfw",
+      "median_fill": 217.0,
+      "mean": 165.04736063147507,
+      "sd": 87.98718190882255,
+      "coef_per_sd": 0.9231030344963074
+    },
+    {
+      "name": "rh_s_std",
+      "median_fill": 0.05492131487553385,
+      "mean": 0.07412594775697526,
+      "sd": 0.0567743052987899,
+      "coef_per_sd": -1.7142316102981567
+    },
+    {
+      "name": "rh_s_frac_below_forest",
+      "median_fill": 0.1578947368421052,
+      "mean": 0.268339781608472,
+      "sd": 0.29718980274950635,
+      "coef_per_sd": 0.8006039261817932
+    },
+    {
+      "name": "nc_hansen_tc2000",
+      "median_fill": 95.0,
+      "mean": 76.6240749876665,
+      "sd": 32.81947110845148,
+      "coef_per_sd": 0.3449506461620331
+    },
+    {
+      "name": "lh_natural_run_years",
+      "median_fill": 38.0,
+      "mean": 26.053034040453873,
+      "sd": 16.299306416529408,
+      "coef_per_sd": 0.4355279803276062
+    }
+  ]
+}

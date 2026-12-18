@@ -1,7 +1,9 @@
 # Feature extraction
 
 This folder builds `master_features_v5.csv`, the table every model is trained on. Each row is a labelled point
-(natural forest or plantation) with 29 model features. Column definitions are in [`data_dictionary.md`](data_dictionary.md).
+(natural forest or plantation) with 29 model features. Column definitions, how the rows and test sets were chosen, and known issues are in
+[`Master feature table v5 - Data Dictionary.pdf`](Master%20feature%20table%20v5%20-%20Data%20Dictionary.pdf);
+[`Master feature table v5 - README.pdf`](Master%20feature%20table%20v5%20-%20README.pdf) is a one-page guide to the table.
 
 | Folder | Contents |
 |---|---|
@@ -60,7 +62,8 @@ python step5_make_master_v5.py <master_features_v3.csv> <master_alphaearth_v3.cs
 | `features.py`, `harvest_core.py` | Feature definitions shared by both builds |
 
 ## Files needed to re-run (not in this repository)
-These are confidential or too large to commit. Everything in `work/` holds labels or QC locations: keep it out of git.
+These are too large to commit. Ask the MIT team for them (the Earth Engine exports are in the Google Drive folders
+`cropin_expanded` and `cropin_qcnov`). Keep `work/` out of git.
 
 | File | Used by |
 |---|---|
