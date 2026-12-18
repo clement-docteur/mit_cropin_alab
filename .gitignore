@@ -1,8 +1,10 @@
-# Data stays local: the feature table holds confidential QC labels and locations
+# The v5 feature table is committed; other tables and Earth Engine exports stay local (large)
 Models/data/*
 !Models/data/README.md
+!Models/data/master_features_v5.csv
 Master Data/
 master_features_*.csv
+!Models/data/master_features_v5.csv
 master_alphaearth_*.csv
 *.geojson
 work/
@@ -18,5 +20,5 @@ CLAUDE.md
 CLAUDE.local.md
 AGENTS.md
 
-# Trained models (derived from the confidential data; share privately)
+# Trained models written by the notebooks (large; the final model is in Models/final_model/)
 saved_models/
