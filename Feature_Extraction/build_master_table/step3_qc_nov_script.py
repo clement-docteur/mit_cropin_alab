@@ -5,7 +5,7 @@ Each polygon is also matched to the nearest original QC polygon, to flag overlap
 
 Usage:
   python step3_qc_nov_script.py <cropin_qc_data_forest_plantation_nov.geojson> <master_features_v3.csv> <out folder>
-Writes (both hold Cropin's QC locations: keep local, never commit):
+Writes:
   qc_nov_points.csv   labels, area, and the overlap flags
   qc_nov_gee.js       paste into the Earth Engine Code Editor, Run, then "Run all" in the Tasks tab
 """

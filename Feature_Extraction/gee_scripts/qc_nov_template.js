@@ -1,7 +1,6 @@
 // November QC polygons: sample every model input at each polygon (Google Earth Engine Code Editor).
 //
 // This is a TEMPLATE. step3_qc_nov_script.py fills in the point lists and writes qc_nov_gee.js.
-// The generated file contains Cropin's QC locations: keep it local, never commit it.
 //
 // Points: one per polygon (mean of the outer-ring vertices, the same rule as the original QC set).
 // The as-of year depends on each polygon's clearing date, so the features are exported for 2024 and 2025

@@ -1,50 +1,46 @@
-# Telling plantations from natural forest in southern Brazil
+# Telling plantation harvests from deforestation in southern Brazil
 
-Under the EU Deforestation Regulation (EUDR), land that was forest in December 2020 and is cleared later cannot
-enter EU supply chains. Cropin's forest layer raises an alert when forest is cleared, but many of these alerts are
-routine **plantation harvests** (eucalyptus and pine), not deforestation.
+MIT Analytics Lab × Cropin, fall 2026. Meera Mehta, Julia Hansen, Clement Docteur, and Nathan Chu.
 
-This project builds models that score each alert as plantation or natural forest from satellite features, for
-Paraná, Santa Catarina and Rio Grande do Sul. The goal is to remove as many plantation false alarms as possible
-while calling **at most 5% of real forests plantation**, so that real deforestation is not hidden.
+Under the EU Deforestation Regulation (EUDR), land that was forest on December 31, 2020, and was cleared later
+cannot supply the EU. Cropin's forest layer raises an alert when forest is cleared, but most alerts in southern
+Brazil are legal harvests of eucalyptus and pine plantations. Of the 433 alerts in Cropin's first QC batch, 72%
+were plantations.
 
-## Repository
+This repository scores each alert with the probability that the trees were a plantation, for Paraná, Santa
+Catarina, and Rio Grande do Sul. The model is tuned to clear as many plantation alerts as possible while calling
+at most 5% of real forests plantation, so that real deforestation is not hidden.
+
+## Start here
+- **To score alerts:** [`Models/final_model/`](Models/final_model/) has the final model and a short script that
+  needs only NumPy and pandas. Its README explains the output, the cutoff, and the 13 features.
+- **To see how the models compare:** [`Models/README.md`](Models/README.md).
+- **To see what each column of the data means:** the
+  [data dictionary](Feature_Extraction/Master%20feature%20table%20v5%20-%20Data%20Dictionary.pdf).
+
+## Results in brief
+On Cropin's 169 held-out QC alerts, the final model, at its frozen cutoff, called 71 of 110 plantations plantation
+(65%) and 2 of 59 natural forests plantation (3%). Cropin's SAG index, at the same 5% rule, called 59 of 110
+plantations and 4 of 59 forests plantation. On 932 MapBiomas reference points in the south and southeast, the
+model caught 93% of plantations and called 1% of forests plantation; SAG caught 34% and called 3%.
+
+The held-out set has only 59 forests, so one forest moves the error rate by 1.7 points. The final report gives the
+plantation count as 70 of 110; the code gives 71, and this repository follows the code.
+
+## What is in the repository
 | Folder | Contents |
 |---|---|
-| [`Feature_Extraction/`](Feature_Extraction/) | Earth Engine scripts and Python scripts that build the feature table, plus the data dictionary ([`Master feature table v5 - Data Dictionary.pdf`](Feature_Extraction/Master%20feature%20table%20v5%20-%20Data%20Dictionary.pdf)) |
-| [`Models/`](Models/) | One folder per model (logistic regression, neural network, random forest, XGBoost, optimal classification tree), with code, results and figures |
+| [`Models/`](Models/) | The final model, the code for every model we compared (logistic regression, neural network, random forest, XGBoost, optimal classification tree), and their results and figures |
+| [`Models/data/`](Models/data/) | `master_features_v5.csv`, the feature table every model uses |
+| [`Feature_Extraction/`](Feature_Extraction/) | The Earth Engine and Python scripts that built the feature table, and the data dictionary |
 
-## Final model
-The model in our final report is the **reduced-feature ridge logistic regression** (13 features), in
-[`Models/logistic_regression/reduced_features_lr.ipynb`](Models/logistic_regression/reduced_features_lr.ipynb).
-Its features and coefficients are in `Models/logistic_regression/results/reduced_features_selected_features.csv`.
-The other models are kept for comparison. See [`Models/README.md`](Models/README.md) for all results.
-
-To score new points without rerunning any notebook, use [`Models/final_model/`](Models/final_model/): the fitted
-model is stored as plain numbers in `final_model.json`, and `predict.py` needs only NumPy and pandas:
-```bash
-python Models/final_model/predict.py my_points.csv my_points_scored.csv
-```
-The input needs the model's 13 feature columns, built as described in [`Feature_Extraction/`](Feature_Extraction/).
-
-## Data
-All models use `master_features_v5.csv`: 4,054 training rows (3,662 MapBiomas points in the south and southeast,
-392 Cropin QC polygons) and three test sets. It is in [`Models/data/`](Models/data/), so every notebook runs as
-is. Rebuilding the table itself needs the inputs listed in
-[`Feature_Extraction/README.md`](Feature_Extraction/README.md).
-
-## Setup
+## Rerunning the models
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-```
-The optimal classification tree also needs Julia with the Interpretable AI system image and licence
-(see [`Models/README.md`](Models/README.md)).
-
-## Running
-Each model is a notebook that runs top to bottom from its own folder, for example:
-```bash
 cd Models/logistic_regression
-jupyter nbconvert --to notebook --execute --inplace ridge_lasso_lr.ipynb
+jupyter nbconvert --to notebook --execute --inplace reduced_features_lr.ipynb
 ```
-Seeds are fixed, so rerunning a notebook reproduces its results and figures.
+Each notebook runs top to bottom from its own folder, and seeds are fixed, so a rerun reproduces its results and
+figures. The final model is in `reduced_features_lr.ipynb`. The optimal classification tree notebooks also need
+Julia and an Interpretable AI licence (see [`Models/README.md`](Models/README.md)).
