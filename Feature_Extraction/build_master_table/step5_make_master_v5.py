@@ -17,7 +17,7 @@ The `role` column decides how each row is used:
 Usage:
   python step5_make_master_v5.py <master_features_v3.csv> <master_alphaearth_v3.csv> <qc_nov_features.csv>
                                  <brazil_features.csv> <brazil_alphaearth.csv> <points_brazil.csv> <out folder>
-Writes (holds labels and QC locations: keep private): master_features_v5.csv, master_alphaearth_v5.csv
+Writes: master_features_v5.csv, master_alphaearth_v5.csv
 """
 import os
 import sys

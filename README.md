@@ -11,14 +11,26 @@ while calling **at most 5% of real forests plantation**, so that real deforestat
 ## Repository
 | Folder | Contents |
 |---|---|
-| [`Feature_Extraction/`](Feature_Extraction/) | Earth Engine scripts and Python scripts that build the feature table, plus the data dictionary |
+| [`Feature_Extraction/`](Feature_Extraction/) | Earth Engine scripts and Python scripts that build the feature table, plus the data dictionary ([`Master feature table v5 - Data Dictionary.pdf`](Feature_Extraction/Master%20feature%20table%20v5%20-%20Data%20Dictionary.pdf)) |
 | [`Models/`](Models/) | One folder per model (logistic regression, neural network, random forest, XGBoost, optimal classification tree), with code, results and figures |
+
+## Final model
+The model in our final report is the **reduced-feature ridge logistic regression** (13 features), in
+[`Models/logistic_regression/reduced_features_lr.ipynb`](Models/logistic_regression/reduced_features_lr.ipynb).
+Its features and coefficients are in `Models/logistic_regression/results/reduced_features_selected_features.csv`.
+The other models are kept for comparison. See [`Models/README.md`](Models/README.md) for all results.
+
+To score new points without rerunning any notebook, use [`Models/final_model/`](Models/final_model/): the fitted
+model is stored as plain numbers in `final_model.json`, and `predict.py` needs only NumPy and pandas:
+```bash
+python Models/final_model/predict.py my_points.csv my_points_scored.csv
+```
+The input needs the model's 13 feature columns, built as described in [`Feature_Extraction/`](Feature_Extraction/).
 
 ## Data
 All models use `master_features_v5.csv`: 4,054 training rows (3,662 MapBiomas points in the south and southeast,
-392 Cropin QC polygons) and three test sets. It holds Cropin's confidential QC labels and locations, so it is not
-in this repository, and the code can only be rerun with access to it. To rerun the models, place it at
-`Models/data/master_features_v5.csv`. Rebuilding the table itself needs the inputs listed in
+392 Cropin QC polygons) and three test sets. It is in [`Models/data/`](Models/data/), so every notebook runs as
+is. Rebuilding the table itself needs the inputs listed in
 [`Feature_Extraction/README.md`](Feature_Extraction/README.md).
 
 ## Setup
